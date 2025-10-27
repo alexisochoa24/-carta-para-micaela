@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Micaela 🌻💛</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #fff4f4, #ffe6cc);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #ffd6a5;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.8s ease;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #ffc6a5;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    transform-origin: top;
+    transition: all 0.8s ease;
+    z-index: 2;
+  }
+
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+    background: #fcd5ce;
+  }
+
+  .letter {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 280px;
+    height: 200px;
+    background: #fffdf6;
+    border-radius: 12px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: all 1s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    z-index: 1;
+  }
+
+  .envelope.open .letter {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  h2 {
+    color: #e07a5f;
+    margin-bottom: 12px;
+    font-size: 18px;
+  }
+
+  p {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .heart {
+    color: red;
+    font-size: 22px;
+    animation: pulse 1s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.3); }
+  }
+
+  .sunflowers {
+    position: absolute;
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+  }
+
+  .sunflower {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, gold 40%, brown 60%);
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .sunflower::before, .sunflower::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    top: -10px;
+    left: -10px;
+    background: repeating-radial-gradient(circle at center, gold, gold 5px, #ffeb99 6px);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.9;
+  }
+
+  footer {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    color: #b5838d;
+    font-size: 13px;
+  }
+
+  /* 🌻 Lluvia de girasoles */
+  .falling {
+    position: fixed;
+    top: -50px;
+    font-size: 25px;
+    animation: fall linear forwards;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* 💌 Animación de “latido” del sobre */
+  .pulse {
+    animation: envelopePulse 2s infinite ease-in-out;
+  }
+
+  @keyframes envelopePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope pulse" id="envelope">
+  <div class="flap"></div>
+  <div class="letter">
+    <h2>Feliz Cumpleaños, Mi vida 🌻</h2>
+    <p>
+      Los girasoles no tenían sentido,<br>
+      pero ahora tienen tu nombre... 🌻<br><br>
+      Gracias por llenar mis días de luz,<br>
+      ternura y amor verdadero.<br><br>
+      Con todo mi corazón,<br>
+      <b>Ale 💛</b>
+    </p>
+    <span class="heart">❤</span>
+  </div>
+  <div class="sunflowers">
+    <div class="sunflower"></div>
+    <div class="sunflower"></div>
+    <div class="sunflower"></div>
+  </div>
+</div>
+
+<footer>🌻 Hecho con amor para Micaela 🌻</footer>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  let rainActive = true;
+
+  // Función para crear un girasol que cae
+  function createSunflower() {
+    const sunflower = document.createElement('div');
+    sunflower.classList.add('falling');
+    sunflower.textContent = '🌻';
+    sunflower.style.left = Math.random() * window.innerWidth + 'px';
+    sunflower.style.animationDuration = (4 + Math.random() * 4) + 's';
+    sunflower.style.fontSize = (20 + Math.random() * 20) + 'px';
+    document.body.appendChild(sunflower);
+
+    setTimeout(() => sunflower.remove(), 8000);
+  }
+
+  // 🌻 Lluvia continua de girasoles
+  setInterval(() => {
+    if (rainActive) {
+      createSunflower();
+    }
+  }, 300);
+
+  // 💌 Evento al hacer clic en el sobre
+  envelope.addEventListener('click', () => {
+    envelope.classList.toggle('open');
+    envelope.classList.remove('pulse'); // deja de latir al abrir
+  });
+</script>
+
+</body>
+</html>
